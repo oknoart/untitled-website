@@ -10,6 +10,13 @@ Single axis: `EXPO`, −100 → +100, default 0. Applied to `.headline` only, vi
 font-variation-settings: "EXPO" var(--expo);
 ```
 
+On load, `.headline` runs a one-off `exposure-sweep` keyframe: −100 → +100 →
+0 over 2s, triggered by `body:not(.loading)` so it starts when the preloader
+lifts rather than on first paint.
+
+The axis does not change advance width — `fiend` is 2.421 em at every value —
+so the sweep only repaints glyphs and never reflows or clips the layout.
+
 The original `.otf` statics and `.ttf` variable files were removed; source
 copies remain outside the repo.
 
