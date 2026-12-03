@@ -52,9 +52,15 @@ these strings to find each piece:
 
 **Headline split** — `.headline__top` and `.headline__bottom` each clip the
 same word (CSS: `height:56%`, `overflow-y:hidden`, bottom offset
-`top:51.85%`). ScrollMagic then tweens their `x` in opposite directions, and
-the `.intro--clone` copy tweens `rotation` from `-20` to `0`. Search
-`intro--clone`.
+`top:51.85%`). ScrollMagic tweens their `x` apart on the first headline as it
+leaves. The returning `.intro--clone` copy is driven by
+`dist/js/exposure-scroll.js` instead: rotation −20 → 0, the two halves
+rejoin, and the type weight returns to medium, all from the clone's position
+against the viewport centre.
+
+**Headline exposure** — the variable axis `EXPO` is written to
+`font-variation-settings` every frame from that same file: the first headline
+goes 0 → −92 as it lifts away, the clone comes back at +92 and settles at 0.
 
 **Text on a slant** — each `.para` gets its own ScrollMagic scene tweening
 `rotation:-15 → 0` and `x:3% → -3%`, tied to a 200% scroll duration. Search

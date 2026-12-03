@@ -10,12 +10,20 @@ Single axis: `EXPO`, −100 → +100, default 0. Applied to `.headline` only, vi
 font-variation-settings: "EXPO" var(--expo);
 ```
 
-On load, `.headline` runs a one-off `exposure-sweep` keyframe: −100 → +100 →
-0 over 2s, triggered by `body:not(.loading)` so it starts when the preloader
-lifts rather than on first paint.
+On load, `.headline` sits at 0 (the medium weight). Exposure is then driven by
+scroll in `dist/js/exposure-scroll.js`:
+
+- the first headline runs 0 → −92 as it lifts out of the top of the viewport,
+  hitting almost full weight just before it disappears;
+- the clone enters from the bottom at +92 (near the lightest), and returns to
+  0 as it reaches the middle of the viewport;
+- the clone's rotation (−20° → 0°) and the split between its two halves are
+  driven from the same frame loop, so the halves click back together with a
+  ~5px overshoot just before the word is centred.
 
 The axis does not change advance width — `fiend` is 2.421 em at every value —
-so the sweep only repaints glyphs and never reflows or clips the layout.
+so changing exposure only repaints glyphs and never reflows or clips the
+layout.
 
 The original `.otf` statics and `.ttf` variable files were removed; source
 copies remain outside the repo.

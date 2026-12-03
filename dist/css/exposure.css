@@ -22,27 +22,3 @@
   font-family: "Exposure", sans-serif;
   font-variation-settings: "EXPO" var(--expo);
 }
-
-@keyframes exposure-sweep {
-  0% {
-    font-variation-settings: "EXPO" -100;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
-  }
-  52% {
-    font-variation-settings: "EXPO" 100;
-    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
-  }
-  100% {
-    font-variation-settings: "EXPO" 0;
-  }
-}
-
-body:not(.loading) .headline {
-  animation: exposure-sweep 2s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body:not(.loading) .headline {
-    animation: none;
-  }
-}
