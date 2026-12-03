@@ -12,8 +12,6 @@
   var HEAVY = -92;
   var LIGHT = 92;
   var EXIT = 0.35;
-  var LAND = 0.78;
-  var SNAP = 0.92;
 
   var lastInitial = null;
   var lastClone = null;
@@ -25,15 +23,6 @@
 
   function smooth(v) {
     return v * v * (3 - 2 * v);
-  }
-
-  function snap(v) {
-    if (v <= SNAP) {
-      var v2 = v / SNAP;
-      return 0.98 * v2 * v2;
-    }
-    var u = (v - SNAP) / (1 - SNAP);
-    return 0.98 + 0.02 * (1 - (1 - u) * (1 - u)) + 0.008 * Math.sin(Math.PI * u);
   }
 
   function setExpo(el, value, previous) {
@@ -54,14 +43,14 @@
       var ch = clone.offsetHeight;
       var ct = cloneSection.getBoundingClientRect().top;
       var span = vh / 2 + ch / 2;
-      var q = clamp01((span - ct) / span / LAND);
+      var q = clamp01((span - ct) / span);
 
       if (q !== lastQ) {
         lastQ = q;
         lastClone = setExpo(clone, LIGHT * (1 - smooth(q)), lastClone);
 
-        var join = snap(q);
-        clone.style.transform = "rotate(" + (-20 * (1 - smooth(q))).toFixed(2) + "deg)";
+        var join = smooth(q);
+        clone.style.transform = "rotate(" + (-20 * (1 - join)).toFixed(2) + "deg)";
         cloneTop.style.transform = "translateX(" + (-25 * (1 - join)).toFixed(3) + "%)";
         cloneBottom.style.transform = "translateX(" + (25 * (1 - join)).toFixed(3) + "%)";
       }
