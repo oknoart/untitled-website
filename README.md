@@ -31,7 +31,7 @@ dist/js/main.min.js            browserify bundle: PIXI, GSAP, ScrollMagic,
                                smooth-scrollbar, classie, imagesLoaded,
                                plus ~35 KB of site logic
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    intentionally empty, see its README
+dist/fonts/                    Exposure variable + notes
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
 
@@ -42,7 +42,8 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | `dist/images/clouds.jpg` | generated fractal noise — displacement map for the hero effect |
 | `dist/images/xtian-miller.jpg` | generated gradient figure — the distorted hero image |
 | `dist/images/favicon.ico`, `apple-touch-icon-152x152.png` | generated |
-| `dist/fonts/*` | **absent**. Both original families (American Text, Suisse Intl) are commercial licences, so they were left out rather than copied. The CSS `@font-face` rules still point at `/dist/fonts/`, so dropping replacement files in with the same names works with no CSS changes. Until then the browser falls back to `sans-serif`. |
+| `dist/fonts/ExposureVAR*.woff2` | Exposure variable, `EXPO` axis −100→+100. Used for the headline only. Trial builds — see its README. |
+| `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
 ## Where the effects actually live
 

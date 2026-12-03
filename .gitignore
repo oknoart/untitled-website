@@ -1,3 +1,8 @@
 .DS_Store
 Thumbs.db
 node_modules/
+
+dist/fonts/*.otf
+dist/fonts/*.ttf
+dist/fonts/*.woff
+dist/fonts/*.eot
