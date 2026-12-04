@@ -14,7 +14,6 @@
   var END = 0.7;
   var ROTATION = 20;
   var SPREAD = 0.25;
-  var LINEAR = /[?&]tear=linear/.test(window.location.search);
 
   var lastInitial = null;
   var lastClone = null;
@@ -27,10 +26,6 @@
 
   function smooth(v) {
     return v * v * (3 - 2 * v);
-  }
-
-  function ease(v) {
-    return LINEAR ? v : smooth(v);
   }
 
   function setAxis(el, value, previous) {
@@ -67,17 +62,16 @@
       lastInitial = setAxis(initial, weight(id), lastInitial);
     }
 
-    var p = clamp01((-ir.top - 1) / vh);
-    var ep = ease(p);
-    if (ep !== lastP) {
-      lastP = ep;
-      var spread = SPREAD * w * ep;
-      initial.style.transform = "rotate(" + (ROTATION * ep).toFixed(2) + "deg)";
+    var p = clamp01((-ir.top - 1) / (vh / 2));
+    if (p !== lastP) {
+      lastP = p;
+      var spread = SPREAD * w * p;
+      initial.style.transform = "rotate(" + (ROTATION * p).toFixed(2) + "deg)";
       initialTop.style.transform = "translateX(" + spread.toFixed(2) + "px)";
       initialBottom.style.transform = "translateX(" + (-spread).toFixed(2) + "px)";
     }
 
-    var join = ease(clamp01(1 - cd));
+    var join = clamp01(1 - cd);
     if (join !== lastJoin) {
       lastJoin = join;
       var open = SPREAD * w * (1 - join);
