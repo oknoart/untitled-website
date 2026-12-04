@@ -19,13 +19,13 @@ viewport centre:
 - 0 at the centre;
 - −92 (the heaviest) as the word approaches the top or bottom edge, reached a
   little before the edge;
-- at the loop seam the visible headline is already joined and at 0 before the
+- at the loop seam the same headline is joined and at 0 on both sides of the
   jump, and scroll momentum is cleared so the loop cannot re-trigger.
 
-The split and rotation are driven by the same frame loop in
-`dist/js/exposure-scroll.js`, for both intros: the first headline splits and
-rotates as it leaves, while the clone enters split and rotated, then rejoins
-and straightens as it reaches the centre. The halves are clipped by
+The split and rotation are driven by `dist/js/exposure-scroll.js` on a single
+headline that sits in a fixed layer outside the scrolling content: the same
+halves rise from below, join at the centre, then continue up and tear apart.
+There is no second copy to swap to at the loop. The halves are clipped by
 `overflow: hidden` wrappers in `dist/css/exposure.css`, not `clip-path`. Those
 wrappers extend 0.3em outward on the open sides so the heavy axis can overshoot
 the advance width without being cropped, and the weight is set on their shared

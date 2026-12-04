@@ -46,17 +46,17 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 Everything is in `dist/js/main.min.js` (minified, no source maps). Search for
 these strings to find each piece:
 
-**Headline split** — `.headline__top` and `.headline__bottom` each contain a
-full copy of the word, clipped by `overflow: hidden` wrappers whose join edges
-tile the line box at 52.15% / 51.85% (a small overlap hides the join). The
-wrappers extend 0.3em past the line box on the open sides so the heavier axis
-can overshoot the advance width without being cut. `dist/js/exposure-scroll.js`
-drives both intros from one frame loop: the first one rotates and tears apart
-as it leaves, the clone enters split and rotated and rejoins at the viewport
-centre. The page loop clears scroll momentum when it wraps. Both intros use
-the same linear split profile over half a viewport, so the halves hold a
-constant speed through the join instead of changing pace. The custom scroll
-indicator is hidden. The halves are not
+**Headline split** — one `.headline` lives in a fixed layer outside the
+scrolling content, so the same halves rise from below, join at the centre,
+then continue up and tear apart; the two intros are empty 100vh spacers.
+`.headline__top` and `.headline__bottom` each contain a full copy of the word,
+clipped by `overflow: hidden` wrappers whose join edges tile the line box at
+52.15% / 51.85% (a small overlap hides the join). The wrappers extend 0.3em
+past the line box on the open sides so the heavier axis can overshoot the
+advance width without being cut. `dist/js/exposure-scroll.js` drives the single
+headline from the scroll position. The page loop clears scroll momentum and
+wraps to the exact joined frame, so the same element carries through the loop
+with no copy to swap. The custom scroll indicator is hidden. The halves are not
 composited separately: `will-change` is disabled on them and the weight is
 written to the shared `.headline`, so both halves repaint together.
 
