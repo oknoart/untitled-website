@@ -200,6 +200,10 @@ body,
     height: 10vh;
     min-height: 56px;
   }
+
+  .copy .para {
+    font-size: 2em;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
