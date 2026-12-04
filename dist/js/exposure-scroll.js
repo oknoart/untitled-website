@@ -52,7 +52,7 @@
       y = -s;
       var p = (s - 1) / half;
       rot = ROTATION * p;
-      spread = SPREAD * w * clamp01(p);
+      spread = SPREAD * w * p;
     } else if (s <= d) {
       y = d - s;
       var q = clamp01((s - (d - half)) / half);
