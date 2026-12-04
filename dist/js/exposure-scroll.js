@@ -37,10 +37,10 @@
     return HEAVY * smooth(amount);
   }
 
-  function update() {
+  function update(offset) {
     var vh = window.innerHeight || document.documentElement.clientHeight;
     if (!vh) return;
-    var s = -initialSection.getBoundingClientRect().top;
+    var s = typeof offset === "number" ? offset : -initialSection.getBoundingClientRect().top;
     var d = cloneSection.offsetTop;
     var half = vh / 2;
     var w = headline.offsetWidth;
