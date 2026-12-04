@@ -53,11 +53,16 @@
       var p = clamp01((s - 1) / half);
       rot = ROTATION * p;
       spread = SPREAD * w * p;
-    } else {
+    } else if (s <= d) {
       y = d - s;
       var q = clamp01((s - (d - half)) / half);
       rot = -ROTATION * (1 - q);
       spread = -SPREAD * w * (1 - q);
+    } else {
+      y = d - s;
+      var u = (s - d) / half;
+      rot = ROTATION * u;
+      spread = SPREAD * w * u;
     }
 
     lastAxis = setAxis(weight(Math.abs(y) / half));
