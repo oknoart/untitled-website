@@ -14,3 +14,17 @@
   font-family: "untitled-font", sans-serif;
   font-variation-settings: "AXIS" var(--axis);
 }
+
+.intro .headline {
+  will-change: auto !important;
+  transform: none !important;
+}
+
+.intro .headline__guide {
+  visibility: visible;
+}
+
+.intro .headline__top,
+.intro .headline__bottom {
+  display: none;
+}

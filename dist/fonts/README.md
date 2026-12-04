@@ -13,15 +13,17 @@ font-variation-settings: "AXIS" var(--axis);
 ```
 
 On load, `.headline` sits at 0 (the medium weight). The axis is then driven by
-scroll in `dist/js/exposure-scroll.js`:
+scroll in `dist/js/exposure-scroll.js` from each headline's distance to the
+viewport centre:
 
-- the first headline stays at 0 and is hidden once it is fully above the
-  viewport;
-- the clone enters from the bottom at −92 (the heaviest), and returns to 0 as
-  it reaches the middle of the viewport;
-- the clone's rotation (−20° → 0°) and the split between its two halves are
-  driven from the same frame loop, so the halves rejoin smoothly as the word
-  is centred.
+- 0 at the centre;
+- −92 (the heaviest) as the word approaches the top or bottom edge, reached a
+  little before the edge;
+- at the loop seam `dist/js/main.min.js` resets both headlines to 0 so the
+  jump between the two intros is invisible.
+
+The split and rotation are disabled in `dist/css/exposure.css`; both intros
+show the single `.headline__guide` layer.
 
 The axis does not change advance width — `fiend` is 2.421 em at every value —
 so changing the axis only repaints glyphs and never reflows or clips the

@@ -46,18 +46,18 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 Everything is in `dist/js/main.min.js` (minified, no source maps). Search for
 these strings to find each piece:
 
-**Headline split** — `.headline__top` and `.headline__bottom` each draw a
-full copy of the same word and clip it with `clip-path` at 51.85% of the
-line box (with a small overlap so no seam shows). ScrollMagic tweens their
-`x` apart on the first headline as it leaves. The returning `.intro--clone`
-copy is driven by `dist/js/exposure-scroll.js` instead: rotation −20 → 0,
-the two halves rejoin, and the type weight eases from heaviest to medium, all
-from the clone's position against the viewport centre.
+**Headline** — both `.intro` sections now show a single copy of the word
+through `.headline__guide`; the clipped `.headline__top` / `.headline__bottom`
+halves are hidden and the ScrollMagic split/rotation is disabled in
+`dist/css/exposure.css`. The scroll loop still jumps between the two intros,
+so the word appears to leave and return.
 
-**Headline exposure** — the variable axis `AXIS` is written to
-`font-variation-settings` every frame from that same file: the first headline
-stays at medium and is hidden once it is fully above the viewport, while the
-clone enters at −92 and settles at 0.
+**Headline exposure** — `dist/js/exposure-scroll.js` writes the variable axis
+`AXIS` to `font-variation-settings` every frame from each headline's distance
+to the viewport centre. The weight is 0 (medium) at centre, eases to −92
+(heaviest) as the word approaches the top or bottom edge, and reaches −92 a
+little before the edge. At the loop seam `main.min.js` resets both headlines
+to 0, so the jump from one intro to the other is invisible.
 
 **Text on a slant** — each `.para` gets its own ScrollMagic scene tweening
 `rotation:-15 → 0` and `x:3% → -3%`, tied to a 200% scroll duration. Search
