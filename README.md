@@ -51,12 +51,13 @@ full copy of the same word and clip it with `clip-path` at 51.85% of the
 line box (with a small overlap so no seam shows). ScrollMagic tweens their
 `x` apart on the first headline as it leaves. The returning `.intro--clone`
 copy is driven by `dist/js/exposure-scroll.js` instead: rotation −20 → 0,
-the two halves rejoin, and the type weight returns to medium, all from the
-clone's position against the viewport centre.
+the two halves rejoin, and the type weight eases from heaviest to medium, all
+from the clone's position against the viewport centre.
 
 **Headline exposure** — the variable axis `AXIS` is written to
 `font-variation-settings` every frame from that same file: the first headline
-goes 0 → −92 as it lifts away, the clone comes back at +92 and settles at 0.
+stays at medium and is hidden once it is fully above the viewport, while the
+clone enters at −92 and settles at 0.
 
 **Text on a slant** — each `.para` gets its own ScrollMagic scene tweening
 `rotation:-15 → 0` and `x:3% → -3%`, tied to a 200% scroll duration. Search

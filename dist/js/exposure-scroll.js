@@ -10,12 +10,10 @@
   if (!initial || !clone || !cloneTop || !cloneBottom) return;
 
   var HEAVY = -92;
-  var LIGHT = 92;
-  var EXIT = 0.35;
 
-  var lastInitial = null;
   var lastClone = null;
   var lastQ = null;
+  var lastHidden = null;
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -35,10 +33,11 @@
   function frame() {
     var vh = window.innerHeight || document.documentElement.clientHeight;
     if (vh) {
-      var ih = initial.offsetHeight;
-      var it = initialSection.getBoundingClientRect().top;
-      var iExit = smooth(clamp01(-it / (vh / 2 - ih / 2 + ih * EXIT)));
-      lastInitial = setAxis(initial, HEAVY * iExit, lastInitial);
+      var hidden = initialSection.getBoundingClientRect().bottom <= 0;
+      if (hidden !== lastHidden) {
+        lastHidden = hidden;
+        initial.style.display = hidden ? "none" : "";
+      }
 
       var ch = clone.offsetHeight;
       var ct = cloneSection.getBoundingClientRect().top;
@@ -47,7 +46,7 @@
 
       if (q !== lastQ) {
         lastQ = q;
-        lastClone = setAxis(clone, LIGHT * (1 - smooth(q)), lastClone);
+        lastClone = setAxis(clone, HEAVY * (1 - smooth(q)), lastClone);
 
         var join = smooth(q);
         clone.style.transform = "rotate(" + (-20 * (1 - join)).toFixed(2) + "deg)";

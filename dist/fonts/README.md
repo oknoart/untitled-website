@@ -15,10 +15,10 @@ font-variation-settings: "AXIS" var(--axis);
 On load, `.headline` sits at 0 (the medium weight). The axis is then driven by
 scroll in `dist/js/exposure-scroll.js`:
 
-- the first headline runs 0 → −92 as it lifts out of the top of the viewport,
-  hitting almost full weight just before it disappears;
-- the clone enters from the bottom at +92 (near the lightest), and returns to
-  0 as it reaches the middle of the viewport;
+- the first headline stays at 0 and is hidden once it is fully above the
+  viewport;
+- the clone enters from the bottom at −92 (the heaviest), and returns to 0 as
+  it reaches the middle of the viewport;
 - the clone's rotation (−20° → 0°) and the split between its two halves are
   driven from the same frame loop, so the halves rejoin smoothly as the word
   is centred.
