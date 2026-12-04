@@ -40,3 +40,7 @@ layout.
 `clientWidth / (10 * compressor)`; the compressor in `dist/js/main.min.js` is
 `0.242`, which is the exact-fit value for `fiend`. Change it whenever the
 headline word changes — set it to `advanceOfWord / 10`.
+
+`ApfelGrotezk-Mittel.woff2` — Apfel Grotezk Mittel by Collletttivo, used for
+body copy, header and footer. Licensed under the SIL Open Font License 1.1;
+see `ApfelGrotezk-LICENSE.txt` and `ApfelGrotezk-AUTHORS.txt`.
