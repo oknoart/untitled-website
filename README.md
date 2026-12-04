@@ -53,7 +53,9 @@ wrappers extend 0.3em past the line box on the open sides so the heavier axis
 can overshoot the advance width without being cut. `dist/js/exposure-scroll.js`
 drives both intros from one frame loop: the first one rotates and tears apart
 as it leaves, the clone enters split and rotated and rejoins at the viewport
-centre. The page loop clears scroll momentum when it wraps. The halves are not
+centre. The page loop clears scroll momentum when it wraps, and both intros
+use the same eased split profile so the hand-off at the loop has matching
+velocity. The custom scroll indicator is hidden. The halves are not
 composited separately: `will-change` is disabled on them and the weight is
 written to the shared `.headline`, so both halves repaint together.
 
