@@ -47,14 +47,15 @@ Everything is in `dist/js/main.min.js` (minified, no source maps). Search for
 these strings to find each piece:
 
 **Headline split** — `.headline__top` and `.headline__bottom` each contain a
-full copy of the word, clipped by `overflow: hidden` wrappers that tile the
-line box at 52.15% / 51.85% (a small overlap hides the join). ScrollMagic
-rotates the first headline and tweens its halves apart as it leaves.
-`dist/js/exposure-scroll.js` does the same for the returning clone from its
-position against the viewport centre, so the halves rejoin as the word
-reaches the middle. The halves are not composited separately: `will-change`
-is disabled on them and the weight is written to the shared `.headline`, so
-both halves repaint together.
+full copy of the word, clipped by `overflow: hidden` wrappers whose join edges
+tile the line box at 52.15% / 51.85% (a small overlap hides the join). The
+wrappers extend 0.3em past the line box on the open sides so the heavier axis
+can overshoot the advance width without being cut. `dist/js/exposure-scroll.js`
+drives both intros from one frame loop: the first one rotates and tears apart
+as it leaves, the clone enters split and rotated and rejoins at the viewport
+centre. The page loop clears scroll momentum when it wraps. The halves are not
+composited separately: `will-change` is disabled on them and the weight is
+written to the shared `.headline`, so both halves repaint together.
 
 **Headline exposure** — `dist/js/exposure-scroll.js` writes the variable axis
 `AXIS` to `font-variation-settings` every frame from each headline's distance

@@ -25,12 +25,17 @@
 }
 
 .headline__top {
-  height: 52.15%;
+  top: -0.3em;
+  left: -0.3em;
+  width: calc(100% + 0.6em);
+  height: calc(52.15% + 0.3em);
 }
 
 .headline__bottom {
   top: 51.85%;
-  height: 48.15%;
+  left: -0.3em;
+  width: calc(100% + 0.6em);
+  height: calc(48.15% + 0.3em);
 }
 
 .headline__top span,
@@ -39,9 +44,15 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  width: calc(100% - 0.6em);
+}
+
+.headline__top span {
+  top: 0.3em;
+  left: 0.3em;
 }
 
 .headline__bottom span {
+  left: 0.3em;
   transform: translateY(-0.5185em);
 }

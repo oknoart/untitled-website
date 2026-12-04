@@ -19,16 +19,18 @@ viewport centre:
 - 0 at the centre;
 - −92 (the heaviest) as the word approaches the top or bottom edge, reached a
   little before the edge;
-- at the loop seam `dist/js/main.min.js` resets both headlines to 0 so the
-  jump between the two intros is invisible.
+- at the loop seam the visible headline is already joined and at 0 before the
+  jump, and scroll momentum is cleared so the loop cannot re-trigger.
 
-The split and rotation are driven from the same scroll positions: the first
-headline splits and rotates as it leaves, while the clone enters split and
-rotated, then rejoins and straightens as it reaches the centre. The halves
-are clipped by `overflow: hidden` wrappers in `dist/css/exposure.css`, not
-`clip-path`, and the weight is set on their shared parent. The bottom copy is
-offset by `0.5185em` rather than a percentage so WebKit and Blink agree on
-the line-box height.
+The split and rotation are driven by the same frame loop in
+`dist/js/exposure-scroll.js`, for both intros: the first headline splits and
+rotates as it leaves, while the clone enters split and rotated, then rejoins
+and straightens as it reaches the centre. The halves are clipped by
+`overflow: hidden` wrappers in `dist/css/exposure.css`, not `clip-path`. Those
+wrappers extend 0.3em outward on the open sides so the heavy axis can overshoot
+the advance width without being cropped, and the weight is set on their shared
+parent. The bottom copy is offset by `0.5185em` rather than a percentage so
+WebKit and Blink agree on the line-box height.
 
 The axis does not change advance width — `fiend` is 2.421 em at every value —
 so changing the axis only repaints glyphs and never reflows or clips the

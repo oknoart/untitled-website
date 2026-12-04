@@ -2,17 +2,22 @@
   var initialSection = document.querySelector(".intro--initial");
   var cloneSection = document.querySelector(".intro--clone");
   var initial = initialSection && initialSection.querySelector(".headline");
+  var initialTop = initialSection && initialSection.querySelector(".headline__top");
+  var initialBottom = initialSection && initialSection.querySelector(".headline__bottom");
   var clone = cloneSection && cloneSection.querySelector(".headline");
   var cloneTop = cloneSection && cloneSection.querySelector(".headline__top");
   var cloneBottom = cloneSection && cloneSection.querySelector(".headline__bottom");
-  if (!initialSection || !cloneSection || !initial || !clone || !cloneTop || !cloneBottom) return;
+  if (!initialSection || !cloneSection || !initial || !initialTop || !initialBottom || !clone || !cloneTop || !cloneBottom) return;
 
   var HEAVY = -92;
   var START = 0.08;
   var END = 0.7;
+  var ROTATION = 20;
+  var SPREAD = 0.25;
 
   var lastInitial = null;
   var lastClone = null;
+  var lastP = null;
   var lastJoin = null;
 
   function clamp01(v) {
@@ -30,10 +35,8 @@
     return v;
   }
 
-  function distance(section, vh) {
-    var rect = section.getBoundingClientRect();
-    var centre = rect.top + rect.height / 2;
-    return (centre - vh / 2) / (vh / 2);
+  function distance(rect, vh) {
+    return (rect.top + rect.height / 2 - vh / 2) / (vh / 2);
   }
 
   function weight(d) {
@@ -41,24 +44,48 @@
     return HEAVY * smooth(amount);
   }
 
-  function frame() {
+  function update() {
     var vh = window.innerHeight || document.documentElement.clientHeight;
-    if (vh) {
-      var id = distance(initialSection, vh);
-      var cd = distance(cloneSection, vh);
+    if (!vh) return;
+
+    var ir = initialSection.getBoundingClientRect();
+    var cr = cloneSection.getBoundingClientRect();
+    var w = initial.offsetWidth;
+
+    var id = distance(ir, vh);
+    var cd = distance(cr, vh);
+    if (Math.abs(id) >= Math.abs(cd)) {
       lastInitial = setAxis(initial, weight(id), lastInitial);
       lastClone = setAxis(clone, weight(cd), lastClone);
-
-      var join = smooth(clamp01(1 - cd));
-      if (join !== lastJoin) {
-        lastJoin = join;
-        clone.style.transform = "rotate(" + (-20 * (1 - join)).toFixed(2) + "deg)";
-        cloneTop.style.transform = "translateX(" + (-25 * (1 - join)).toFixed(3) + "%)";
-        cloneBottom.style.transform = "translateX(" + (25 * (1 - join)).toFixed(3) + "%)";
-      }
+    } else {
+      lastClone = setAxis(clone, weight(cd), lastClone);
+      lastInitial = setAxis(initial, weight(id), lastInitial);
     }
+
+    var p = clamp01((-ir.top - 1) / vh);
+    if (p !== lastP) {
+      lastP = p;
+      var spread = SPREAD * w * p;
+      initial.style.transform = "rotate(" + (ROTATION * p).toFixed(2) + "deg)";
+      initialTop.style.transform = "translateX(" + spread.toFixed(2) + "px)";
+      initialBottom.style.transform = "translateX(" + (-spread).toFixed(2) + "px)";
+    }
+
+    var join = smooth(clamp01(1 - distance(cr, vh)));
+    if (join !== lastJoin) {
+      lastJoin = join;
+      var open = SPREAD * w * (1 - join);
+      clone.style.transform = "rotate(" + (-ROTATION * (1 - join)).toFixed(2) + "deg)";
+      cloneTop.style.transform = "translateX(" + (-open).toFixed(2) + "px)";
+      cloneBottom.style.transform = "translateX(" + open.toFixed(2) + "px)";
+    }
+  }
+
+  function frame() {
+    update();
     window.requestAnimationFrame(frame);
   }
 
+  window.__headlineUpdate = update;
   window.requestAnimationFrame(frame);
 })();
