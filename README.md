@@ -29,7 +29,7 @@ dist/js/main.min.js            browserify bundle: GSAP, ScrollMagic,
                                smooth-scrollbar, classie, imagesLoaded,
                                plus ~35 KB of site logic
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    Exposure variable + notes
+dist/fonts/                    untitled-font variable + notes
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
 
@@ -38,7 +38,7 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | File | State |
 |---|---|
 | `dist/images/favicon.ico`, `apple-touch-icon-152x152.png` | generated |
-| `dist/fonts/ExposureVAR*.woff2` | Exposure variable, `EXPO` axis −100→+100. Used for the headline only. Trial builds — see its README. |
+| `dist/fonts/untitled-font.woff2` | untitled-font variable, `AXIS` −100→+100. Used for the headline only. Metadata stripped — see its README. |
 | `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
 ## Where the effects actually live
@@ -54,7 +54,7 @@ copy is driven by `dist/js/exposure-scroll.js` instead: rotation −20 → 0,
 the two halves rejoin, and the type weight returns to medium, all from the
 clone's position against the viewport centre.
 
-**Headline exposure** — the variable axis `EXPO` is written to
+**Headline exposure** — the variable axis `AXIS` is written to
 `font-variation-settings` every frame from that same file: the first headline
 goes 0 → −92 as it lifts away, the clone comes back at +92 and settles at 0.
 

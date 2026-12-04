@@ -1,24 +1,16 @@
 @font-face {
-  font-family: "Exposure";
-  src: url("../fonts/ExposureVAR.woff2") format("woff2");
+  font-family: "untitled-font";
+  src: url("../fonts/untitled-font.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Exposure";
-  src: url("../fonts/ExposureVAR-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
 :root {
-  --expo: 0;
+  --axis: 0;
 }
 
 .headline {
-  font-family: "Exposure", sans-serif;
-  font-variation-settings: "EXPO" var(--expo);
+  font-family: "untitled-font", sans-serif;
+  font-variation-settings: "AXIS" var(--axis);
 }

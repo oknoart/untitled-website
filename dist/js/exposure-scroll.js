@@ -25,10 +25,10 @@
     return v * v * (3 - 2 * v);
   }
 
-  function setExpo(el, value, previous) {
+  function setAxis(el, value, previous) {
     var v = Math.round(value * 10) / 10;
     if (v === previous) return previous;
-    el.style.fontVariationSettings = '"EXPO" ' + v;
+    el.style.fontVariationSettings = '"AXIS" ' + v;
     return v;
   }
 
@@ -38,7 +38,7 @@
       var ih = initial.offsetHeight;
       var it = initialSection.getBoundingClientRect().top;
       var iExit = smooth(clamp01(-it / (vh / 2 - ih / 2 + ih * EXIT)));
-      lastInitial = setExpo(initial, HEAVY * iExit, lastInitial);
+      lastInitial = setAxis(initial, HEAVY * iExit, lastInitial);
 
       var ch = clone.offsetHeight;
       var ct = cloneSection.getBoundingClientRect().top;
@@ -47,7 +47,7 @@
 
       if (q !== lastQ) {
         lastQ = q;
-        lastClone = setExpo(clone, LIGHT * (1 - smooth(q)), lastClone);
+        lastClone = setAxis(clone, LIGHT * (1 - smooth(q)), lastClone);
 
         var join = smooth(q);
         clone.style.transform = "rotate(" + (-20 * (1 - join)).toFixed(2) + "deg)";
