@@ -46,11 +46,15 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 Everything is in `dist/js/main.min.js` (minified, no source maps). Search for
 these strings to find each piece:
 
-**Headline** — both `.intro` sections now show a single copy of the word
-through `.headline__guide`; the clipped `.headline__top` / `.headline__bottom`
-halves are hidden and the ScrollMagic split/rotation is disabled in
-`dist/css/exposure.css`. The scroll loop still jumps between the two intros,
-so the word appears to leave and return.
+**Headline split** — `.headline__top` and `.headline__bottom` each contain a
+full copy of the word, clipped by `overflow: hidden` wrappers that tile the
+line box at 52.15% / 51.85% (a small overlap hides the join). ScrollMagic
+rotates the first headline and tweens its halves apart as it leaves.
+`dist/js/exposure-scroll.js` does the same for the returning clone from its
+position against the viewport centre, so the halves rejoin as the word
+reaches the middle. The halves are not composited separately: `will-change`
+is disabled on them and the weight is written to the shared `.headline`, so
+both halves repaint together.
 
 **Headline exposure** — `dist/js/exposure-scroll.js` writes the variable axis
 `AXIS` to `font-variation-settings` every frame from each headline's distance

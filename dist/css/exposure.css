@@ -15,16 +15,33 @@
   font-variation-settings: "AXIS" var(--axis);
 }
 
-.intro .headline {
+.headline__top,
+.headline__bottom {
+  display: block;
+  overflow: hidden;
   will-change: auto !important;
-  transform: none !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
 }
 
-.intro .headline__guide {
-  visibility: visible;
+.headline__top {
+  height: 52.15%;
 }
 
-.intro .headline__top,
-.intro .headline__bottom {
-  display: none;
+.headline__bottom {
+  top: 51.85%;
+  height: 48.15%;
+}
+
+.headline__top span,
+.headline__bottom span {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.headline__bottom span {
+  transform: translateY(-0.5185em);
 }

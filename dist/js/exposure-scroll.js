@@ -1,7 +1,11 @@
 (function () {
-  var initial = document.querySelector(".intro--initial .headline");
-  var clone = document.querySelector(".intro--clone .headline");
-  if (!initial || !clone) return;
+  var initialSection = document.querySelector(".intro--initial");
+  var cloneSection = document.querySelector(".intro--clone");
+  var initial = initialSection && initialSection.querySelector(".headline");
+  var clone = cloneSection && cloneSection.querySelector(".headline");
+  var cloneTop = cloneSection && cloneSection.querySelector(".headline__top");
+  var cloneBottom = cloneSection && cloneSection.querySelector(".headline__bottom");
+  if (!initialSection || !cloneSection || !initial || !clone || !cloneTop || !cloneBottom) return;
 
   var HEAVY = -92;
   var START = 0.08;
@@ -9,6 +13,7 @@
 
   var lastInitial = null;
   var lastClone = null;
+  var lastJoin = null;
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -25,19 +30,32 @@
     return v;
   }
 
-  function weight(el, vh) {
-    var rect = el.getBoundingClientRect();
+  function distance(section, vh) {
+    var rect = section.getBoundingClientRect();
     var centre = rect.top + rect.height / 2;
-    var distance = (centre - vh / 2) / (vh / 2);
-    var amount = clamp01((Math.abs(distance) - START) / (END - START));
+    return (centre - vh / 2) / (vh / 2);
+  }
+
+  function weight(d) {
+    var amount = clamp01((Math.abs(d) - START) / (END - START));
     return HEAVY * smooth(amount);
   }
 
   function frame() {
     var vh = window.innerHeight || document.documentElement.clientHeight;
     if (vh) {
-      lastInitial = setAxis(initial, weight(initial, vh), lastInitial);
-      lastClone = setAxis(clone, weight(clone, vh), lastClone);
+      var id = distance(initialSection, vh);
+      var cd = distance(cloneSection, vh);
+      lastInitial = setAxis(initial, weight(id), lastInitial);
+      lastClone = setAxis(clone, weight(cd), lastClone);
+
+      var join = smooth(clamp01(1 - cd));
+      if (join !== lastJoin) {
+        lastJoin = join;
+        clone.style.transform = "rotate(" + (-20 * (1 - join)).toFixed(2) + "deg)";
+        cloneTop.style.transform = "translateX(" + (-25 * (1 - join)).toFixed(3) + "%)";
+        cloneBottom.style.transform = "translateX(" + (25 * (1 - join)).toFixed(3) + "%)";
+      }
     }
     window.requestAnimationFrame(frame);
   }
