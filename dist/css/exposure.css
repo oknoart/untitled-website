@@ -212,22 +212,7 @@ body,
   }
 }
 
-.tear-ink .headline__top,
-.tear-ink .headline__bottom {
-  overflow: visible;
-}
-
-.tear-ink .headline.is-torn .headline__top,
-.tear-ink .headline.is-torn .headline__bottom {
+.tear-ink .headline.is-bleeding .headline__top span,
+.tear-ink .headline.is-bleeding .headline__bottom span {
   filter: url(#tear);
-}
-
-.tear-ink .headline__top span {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52.15%, transparent 52.15%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 52.15%, transparent 52.15%);
-}
-
-.tear-ink .headline__bottom span {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 51.85%, #000 51.85%);
-  mask-image: linear-gradient(to bottom, transparent 51.85%, #000 51.85%);
 }
