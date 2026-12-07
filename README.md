@@ -25,8 +25,8 @@ Then open http://localhost:8000
 ```
 index.html                     markup, inline CSS, single page
 dist/css/exposure.css          fonts, edge effect, tear prototype
-dist/js/main.min.js            legacy browserify bundle (default)
-dist/js/app.js                 new scroll engine (append ?js=new)
+dist/js/app.js                 lightweight scroll engine (default)
+dist/js/main.min.js            legacy browserify bundle (append ?js=old)
 dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
 dist/fonts/                    untitled-font subset, Apfel, notes
@@ -73,8 +73,8 @@ at +20 on both sides, so the jump is invisible.
 
 **Text on a slant** — each `.para` tweens `rotation:-15 → 0` and `x:3% → -3%`
 over a 200% scroll duration. The legacy build does it with ScrollMagic; the
-new engine (`?js=new`, `dist/js/app.js`) does the same calculation in one frame
-loop. The legacy bundle is the default until the new engine is validated.
+new engine (`dist/js/app.js`, now the default) does the same calculation in one
+frame loop. Append `?js=old` to load the legacy ScrollMagic bundle.
 
 ## Publishing to GitHub Pages
 
