@@ -216,3 +216,18 @@ body,
 .tear-ink .headline.is-bleeding .headline__bottom span {
   filter: url(#tear);
 }
+
+
+.para a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+  cursor: pointer;
+}
+
+.para a:hover {
+  text-decoration-line: line-through;
+  text-decoration-style: solid;
+}
