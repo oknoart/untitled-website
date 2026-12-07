@@ -79,6 +79,8 @@
       halfTop.style.transform = "translateX(" + spread.toFixed(2) + "px)";
       halfBottom.style.transform = "translateX(" + (-spread).toFixed(2) + "px)";
     }
+
+    headline.classList.toggle("is-torn", Math.abs(spread) > 0.5);
   }
 
   function frame() {
