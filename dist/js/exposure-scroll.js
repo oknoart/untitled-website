@@ -7,9 +7,9 @@
   if (!initialSection || !cloneSection || !headline || !halfTop || !halfBottom) return;
 
   var HEAVY = -100;
-  var START_WEIGHT = 50;
+  var START_WEIGHT = 20;
   var START = 0.08;
-  var END = 0.63;
+  var END = 0.7;
   var ROTATION = 20;
   var SPREAD = 0.25;
 

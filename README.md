@@ -62,10 +62,10 @@ written to the shared `.headline`, so both halves repaint together.
 
 **Headline exposure** — `dist/js/exposure-scroll.js` writes the variable axis
 `AXIS` to `font-variation-settings` every frame from the headline's distance
-to the viewport centre. The weight is +50 (lighter than medium) at centre,
+to the viewport centre. The weight is +20 (lighter than medium) at centre,
 eases to −100 (heaviest) as the word approaches the top or bottom edge, and
 reaches −100 a little before the edge. At the loop seam the single headline is
-at +50 on both sides, so the jump is invisible.
+at +20 on both sides, so the jump is invisible.
 
 **Text on a slant** — each `.para` gets its own ScrollMagic scene tweening
 `rotation:-15 → 0` and `x:3% → -3%`, tied to a 200% scroll duration. Search
