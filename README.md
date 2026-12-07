@@ -56,7 +56,11 @@ past the line box on the open sides so the heavier axis can overshoot the
 advance width without being cut. `dist/js/exposure-scroll.js` drives the single
 headline from the scroll position. The page loop clears scroll momentum and
 wraps to the exact joined frame, so the same element carries through the loop
-with no copy to swap. The custom scroll indicator is hidden. The halves are not
+with no copy to swap. The custom scroll indicator is hidden. The glyph edges
+also get a ramped ink-bleed displacement (an SVG `feTurbulence` +
+`feDisplacementMap` filter) as the word moves toward the top or bottom; it is 0
+at the centre and is applied before the hard seam clip, so the seam stays
+straight. Append `?tear=off` to disable it. The halves are not
 composited separately: `will-change` is disabled on them and the weight is
 written to the shared `.headline`, so both halves repaint together.
 
