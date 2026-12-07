@@ -218,7 +218,8 @@ body,
 }
 
 
-.para a {
+.para a,
+.footer a {
   color: inherit;
   text-decoration-line: underline;
   text-decoration-style: solid;
@@ -228,6 +229,8 @@ body,
   cursor: pointer;
 }
 
-.para a:hover {
+.para a:hover,
+.footer a:hover {
   text-decoration-line: line-through;
+  text-decoration-thickness: 0.14em;
 }
