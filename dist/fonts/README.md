@@ -5,6 +5,15 @@
 IDs) has been removed from the file. The only name records left are
 `untitled-font` / `Regular`, and the only axis is `AXIS`.
 
+The shipped file is subset to the five glyphs in `fiend` (the only text the
+headline renders), which takes it from ~215 KB to ~12 KB while keeping the
+`AXIS` axis and its −100→+100 range. If the headline word changes, regenerate
+it from the full font with:
+
+```sh
+pyftsubset full.woff2 --text="newword" --flavor=woff2   --output-file=dist/fonts/untitled-font.woff2
+```
+
 Single axis: `AXIS`, −100 → +100, default 0. Applied to `.headline` only, via
 `dist/css/exposure.css`.
 

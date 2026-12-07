@@ -23,13 +23,13 @@ Then open http://localhost:8000
 ## Structure
 
 ```
-index.html                     markup, single page
-dist/css/main.min.css          all styles, minified
+index.html                     markup, inline CSS, single page
+dist/css/exposure.css          fonts, edge effect, tear prototype
 dist/js/main.min.js            browserify bundle: GSAP, ScrollMagic,
                                smooth-scrollbar, classie, imagesLoaded,
                                plus ~35 KB of site logic
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    untitled-font variable + notes
+dist/fonts/                    untitled-font subset, Apfel, notes
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
 
@@ -38,7 +38,7 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | File | State |
 |---|---|
 | `dist/images/favicon.ico`, `apple-touch-icon-152x152.png` | generated |
-| `dist/fonts/untitled-font.woff2` | untitled-font variable, `AXIS` −100→+100. Used for the headline only. Metadata stripped — see its README. |
+| `dist/fonts/untitled-font.woff2` | untitled-font variable, `AXIS` −100→+100, subset to the headline word `fiend` (~12 KB). Metadata stripped — see its README. |
 | `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
 ## Where the effects actually live
