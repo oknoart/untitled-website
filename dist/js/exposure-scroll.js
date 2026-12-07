@@ -19,8 +19,6 @@
   var lastAxis = null;
   var lastBleed = null;
   var tearScale = document.querySelector("#tear feDisplacementMap");
-  var tearBlur = document.querySelector("#tear feGaussianBlur");
-  var tearInk = document.querySelector("#tear feColorMatrix");
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -88,8 +86,6 @@
     if (bleed !== lastBleed) {
       lastBleed = bleed;
       if (tearScale) tearScale.setAttribute("scale", (bleed * 12).toFixed(2));
-      if (tearBlur) tearBlur.setAttribute("stdDeviation", (bleed * 7).toFixed(2));
-      if (tearInk) tearInk.setAttribute("values", "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 " + (1 + bleed * 0.4286).toFixed(3) + " " + (-bleed * 0.2143).toFixed(3));
     }
     headline.classList.toggle("is-bleeding", bleed > 0.001);
   }
