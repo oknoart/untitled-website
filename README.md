@@ -25,9 +25,9 @@ Then open http://localhost:8000
 ```
 index.html                     markup, inline CSS, single page
 dist/css/exposure.css          fonts, edge effect, tear prototype
-dist/js/main.min.js            browserify bundle: GSAP, ScrollMagic,
-                               smooth-scrollbar, classie, imagesLoaded,
-                               plus ~35 KB of site logic
+dist/js/main.min.js            legacy browserify bundle (default)
+dist/js/app.js                 new scroll engine (append ?js=new)
+dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
 dist/fonts/                    untitled-font subset, Apfel, notes
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
@@ -71,9 +71,10 @@ eases to −100 (heaviest) as the word approaches the top or bottom edge, and
 reaches −100 a little before the edge. At the loop seam the single headline is
 at +20 on both sides, so the jump is invisible.
 
-**Text on a slant** — each `.para` gets its own ScrollMagic scene tweening
-`rotation:-15 → 0` and `x:3% → -3%`, tied to a 200% scroll duration. Search
-`.para`.
+**Text on a slant** — each `.para` tweens `rotation:-15 → 0` and `x:3% → -3%`
+over a 200% scroll duration. The legacy build does it with ScrollMagic; the
+new engine (`?js=new`, `dist/js/app.js`) does the same calculation in one frame
+loop. The legacy bundle is the default until the new engine is validated.
 
 ## Publishing to GitHub Pages
 
