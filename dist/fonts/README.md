@@ -12,14 +12,14 @@ Single axis: `AXIS`, −100 → +100, default 0. Applied to `.headline` only, vi
 font-variation-settings: "AXIS" var(--axis);
 ```
 
-On load, `.headline` sits at 0 (the medium weight). The axis is then driven by
-scroll in `dist/js/exposure-scroll.js` from each headline's distance to the
+On load, `.headline` sits at +50 (lighter than medium). The axis is then driven
+by scroll in `dist/js/exposure-scroll.js` from the headline's distance to the
 viewport centre:
 
-- 0 at the centre;
-- −92 (the heaviest) as the word approaches the top or bottom edge, reached a
+- +50 at the centre;
+- −100 (the heaviest) as the word approaches the top or bottom edge, reached a
   little before the edge;
-- at the loop seam the same headline is joined and at 0 on both sides of the
+- at the loop seam the same headline is joined and at +50 on both sides of the
   jump, and scroll momentum is cleared so the loop cannot re-trigger.
 
 The split and rotation are driven by `dist/js/exposure-scroll.js` on a single

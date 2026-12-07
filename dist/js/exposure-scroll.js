@@ -6,9 +6,10 @@
   var halfBottom = headline && headline.querySelector(".headline__bottom");
   if (!initialSection || !cloneSection || !headline || !halfTop || !halfBottom) return;
 
-  var HEAVY = -92;
+  var HEAVY = -100;
+  var START_WEIGHT = 50;
   var START = 0.08;
-  var END = 0.7;
+  var END = 0.63;
   var ROTATION = 20;
   var SPREAD = 0.25;
 
@@ -34,7 +35,7 @@
 
   function weight(dist) {
     var amount = clamp01((dist - START) / (END - START));
-    return HEAVY * smooth(amount);
+    return START_WEIGHT + (HEAVY - START_WEIGHT) * smooth(amount);
   }
 
   function update(offset) {
