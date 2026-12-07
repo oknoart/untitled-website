@@ -50,17 +50,17 @@
 
     if (s < d / 2) {
       y = -s;
-      var p = clamp01((s - 1) / half);
+      var p = clamp01((s - 1) / vh);
       rot = ROTATION * p;
       spread = SPREAD * w * p;
     } else if (s <= d) {
       y = d - s;
-      var q = clamp01((s - (d - half)) / half);
+      var q = clamp01((s - (d - vh)) / vh);
       rot = -ROTATION * (1 - q);
       spread = -SPREAD * w * (1 - q);
     } else {
       y = d - s;
-      var u = (s - d) / half;
+      var u = (s - d) / vh;
       rot = ROTATION * u;
       spread = SPREAD * w * u;
     }
