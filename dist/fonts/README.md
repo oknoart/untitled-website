@@ -53,3 +53,6 @@ headline word changes — set it to `advanceOfWord / 10`.
 `ApfelGrotezk-Mittel.woff2` — Apfel Grotezk Mittel by Collletttivo, used for
 body copy, header and footer. Licensed under the SIL Open Font License 1.1;
 see `ApfelGrotezk-LICENSE.txt` and `ApfelGrotezk-AUTHORS.txt`.
+
+`ApfelGrotezk-Regular.woff2` — the lighter Apfel Grotezk cut, used for the
+long-form two-column block. Same license.
