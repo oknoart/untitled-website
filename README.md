@@ -83,7 +83,9 @@ block on screen (about 4.5° at 390px), because a tall two-paragraph block would
 otherwise lose its top-left and bottom-right corners. Append `?longform=off` to
 hide the long-form and image blocks and show the original placeholder
 paragraphs instead. The image block (`.para--media`) is also a `.para`, so it
-gets the same tilt.
+gets the same tilt; on mobile it starts at a gentler 8° and straightens fully by
+the time it reaches the middle of the screen, so a large square never sits at a
+noticeable angle.
 
 ## Publishing to GitHub Pages
 

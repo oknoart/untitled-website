@@ -25,6 +25,7 @@
   function paraSwing(i) {
     var rotMax = 15;
     var xMax = 3;
+    var straighten = false;
     if (window.innerWidth <= 700 && paras[i].classList.contains("para--longform")) {
       xMax = 1;
       rotMax = 4;
@@ -34,8 +35,12 @@
         var ratio = (room - box.w) / box.h;
         rotMax = ratio >= 1 ? 15 : ratio <= 0 ? 0 : Math.min(15, Math.asin(ratio) * 180 / Math.PI);
       }
+    } else if (window.innerWidth <= 700 && paras[i].classList.contains("para--media")) {
+      xMax = 2;
+      rotMax = 8;
+      straighten = true;
     }
-    return { rotMax: rotMax, xMax: xMax };
+    return { rotMax: rotMax, xMax: xMax, straighten: straighten };
   }
 
   function fit() {
@@ -47,9 +52,15 @@
     if (!vh) return;
     var trigger = vh + 20;
     for (var i = 0; i < paras.length; i++) {
-      var p = clamp01((trigger - paras[i].getBoundingClientRect().top) / (2 * vh));
+      var pRaw = clamp01((trigger - paras[i].getBoundingClientRect().top) / (2 * vh));
+      var p = pRaw;
       var swing = paraSwing(i);
-      paras[i].style.transform = "translateX(" + (swing.xMax - 2 * swing.xMax * p).toFixed(3) + "%) rotate(" + (-swing.rotMax + swing.rotMax * p).toFixed(3) + "deg)";
+      if (swing.straighten) {
+        var h = boxes[i] ? boxes[i].h : 0;
+        var pStraight = (trigger - (vh - h) / 2) / (2 * vh);
+        if (pStraight > 0) p = Math.min(1, pRaw / pStraight);
+      }
+      paras[i].style.transform = "translateX(" + (swing.xMax - 2 * swing.xMax * pRaw).toFixed(3) + "%) rotate(" + (-swing.rotMax + swing.rotMax * p).toFixed(3) + "deg)";
     }
   }
 
