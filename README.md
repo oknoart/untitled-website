@@ -41,9 +41,53 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | `dist/fonts/untitled-font.woff2` | untitled-font variable, `AXIS` −100→+100, subset to the headline word `fiend` (~12 KB). Metadata stripped — see its README. |
 | `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
+## Content blocks
+
+Every scrolling block is one `.para` wrapper. The tilt, slide, edge blur and
+page loop all attach to that wrapper, so never put `.para` on the columns,
+figures or images inside a block — they would swing independently.
+
+| Block | Class | Behaviour |
+|---|---|---|
+| Display text | `.para--display` | large single column |
+| Long-form | `.para--longform` | two columns, stacked ≤700px |
+| Image | `.para--media` | one image, max 720px |
+| Image pair | `.para--gallery` | two squares, stacked ≤700px |
+
+```html
+<p class="para para--display">…</p>
+
+<div class="para para--longform">
+  <div class="longform__col">…</div>
+  <div class="longform__col">…</div>
+</div>
+
+<div class="para para--media">
+  <img src="…" srcset="…" sizes="…" width="1024" height="1024"
+       alt="…" loading="lazy" decoding="async">
+</div>
+
+<div class="para para--gallery">
+  <figure><img src="…" …></figure>
+  <figure><img src="…" …></figure>
+</div>
+```
+
+The headline is not a `.para`: it is the single fixed hero element and is
+handled separately.
+
+The gallery crops both images to square with `object-fit: cover`; a single
+image keeps its own ratio. Export two widths per image (720/1024 for a single,
+640/900 for a gallery image) and keep `width`/`height`, `loading="lazy"` and
+`decoding="async"`. The `sizes` value should describe the rendered width:
+`(max-width: 700px) 80vw, 720px` for a single image and
+`(max-width: 700px) 80vw, 465px` for a gallery image.
+
 ## Where the effects actually live
 
-Everything is in `dist/js/main.min.js` (minified, no source maps). Search for
+Everything in the legacy engine is in `dist/js/main.min.js` (minified, no
+source maps); the default engine is split across `dist/js/app.js` (scroll loop
+and paragraph tilt) and `dist/js/exposure-scroll.js` (headline). Search for
 these strings to find each piece:
 
 **Headline split** — one `.headline` lives in a fixed layer outside the
@@ -81,11 +125,13 @@ rotate and slide as one. On screens up to 700px it becomes one column of two
 stacked paragraphs, and the tilt is capped to whatever keeps the whole rotated
 block on screen (about 4.5° at 390px), because a tall two-paragraph block would
 otherwise lose its top-left and bottom-right corners. Append `?longform=off` to
-hide the long-form and image blocks and show the original placeholder
-paragraphs instead. The image block (`.para--media`) is also a `.para`, so it
-gets the same tilt; on mobile it starts at a gentler 8° and straightens fully by
-the time it reaches the middle of the screen, so a large square never sits at a
-noticeable angle.
+hide the long-form, image and gallery blocks and show the original placeholder
+paragraphs instead. The image block (`.para--media`) and the image pair
+(`.para--gallery`) are also `.para` wrappers, so they get the same tilt; on
+mobile they start at a gentler 8° and straighten fully by the time they reach
+the middle of the screen, so a large square never sits at a noticeable angle.
+The gallery's angle is capped further by its height so its corners stay on
+screen.
 
 ## Publishing to GitHub Pages
 
@@ -103,3 +149,14 @@ The archived files were pulled with Wayback's raw (`id_`) endpoint, so the
 toolbar, `wombat` shim and URL rewriting are already gone. The page is now
 branded `untitled-website`: analytics, social metadata, outbound links, the
 hero image and its WebGL filter have been removed from the code.
+
+## Later cleanup
+
+- Once the long-form, image and gallery blocks are signed off, remove the
+  rollback scaffolding: the `.para--swap` placeholder, the `.longform-off`
+  hide rules and the inline `?longform=off` script.
+- Retire `?js=old` and `dist/js/main.min.js` when the lightweight engine is
+  trusted. That would also free `.para` to be renamed to something clearer such
+  as `.block`, without breaking the legacy bundle.
+- Replace the placeholder images and regenerate their responsive pairs.
+

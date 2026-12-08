@@ -35,10 +35,18 @@
         var ratio = (room - box.w) / box.h;
         rotMax = ratio >= 1 ? 15 : ratio <= 0 ? 0 : Math.min(15, Math.asin(ratio) * 180 / Math.PI);
       }
-    } else if (window.innerWidth <= 700 && paras[i].classList.contains("para--media")) {
+    } else if (window.innerWidth <= 700 && (paras[i].classList.contains("para--media") || paras[i].classList.contains("para--gallery"))) {
       xMax = 2;
       rotMax = 8;
       straighten = true;
+      var visual = boxes[i];
+      if (visual && visual.h) {
+        var visualRoom = window.innerWidth - 16 - (xMax / 100) * visual.w * 2;
+        var visualRatio = (visualRoom - visual.w) / visual.h;
+        if (visualRatio < 1) {
+          rotMax = Math.min(rotMax, visualRatio <= 0 ? 0 : Math.asin(visualRatio) * 180 / Math.PI);
+        }
+      }
     }
     return { rotMax: rotMax, xMax: xMax, straighten: straighten };
   }
