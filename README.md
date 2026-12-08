@@ -76,6 +76,15 @@ over a 200% scroll duration. The legacy build does it with ScrollMagic; the
 new engine (`dist/js/app.js`, now the default) does the same calculation in one
 frame loop. Append `?js=old` to load the legacy ScrollMagic bundle.
 
+The long-form block (`.para--longform`) is a single `.para`, so its two columns
+rotate and slide as one. On screens up to 700px it becomes one column of two
+stacked paragraphs, and the tilt is capped to whatever keeps the whole rotated
+block on screen (about 4.5° at 390px), because a tall two-paragraph block would
+otherwise lose its top-left and bottom-right corners. Append `?longform=off` to
+hide the long-form and image blocks and show the original placeholder
+paragraphs instead. The image block (`.para--media`) is also a `.para`, so it
+gets the same tilt.
+
 ## Publishing to GitHub Pages
 
 ```sh

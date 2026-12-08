@@ -9,9 +9,33 @@
 
   var scrollbar;
   var d = 0;
+  var boxes = [];
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+
+  function measure() {
+    boxes = [];
+    for (var i = 0; i < paras.length; i++) {
+      boxes.push({ w: paras[i].offsetWidth, h: paras[i].offsetHeight });
+    }
+  }
+
+  function paraSwing(i) {
+    var rotMax = 15;
+    var xMax = 3;
+    if (window.innerWidth <= 700 && paras[i].classList.contains("para--longform")) {
+      xMax = 1;
+      rotMax = 4;
+      var box = boxes[i];
+      if (box && box.h) {
+        var room = window.innerWidth - 16 - (xMax / 100) * box.w * 2;
+        var ratio = (room - box.w) / box.h;
+        rotMax = ratio >= 1 ? 15 : ratio <= 0 ? 0 : Math.min(15, Math.asin(ratio) * 180 / Math.PI);
+      }
+    }
+    return { rotMax: rotMax, xMax: xMax };
   }
 
   function fit() {
@@ -24,7 +48,8 @@
     var trigger = vh + 20;
     for (var i = 0; i < paras.length; i++) {
       var p = clamp01((trigger - paras[i].getBoundingClientRect().top) / (2 * vh));
-      paras[i].style.transform = "translateX(" + (3 - 6 * p).toFixed(3) + "%) rotate(" + (-15 + 15 * p).toFixed(3) + "deg)";
+      var swing = paraSwing(i);
+      paras[i].style.transform = "translateX(" + (swing.xMax - 2 * swing.xMax * p).toFixed(3) + "%) rotate(" + (-swing.rotMax + swing.rotMax * p).toFixed(3) + "deg)";
     }
   }
 
@@ -48,11 +73,13 @@
 
   function resize() {
     fit();
+    measure();
     updateParas();
   }
 
   function init() {
     fit();
+    measure();
     window.addEventListener("resize", resize);
     scrollbar = Scrollbar.init(main, {
       damping: 0.1,
@@ -69,6 +96,10 @@
     });
     sync(1);
     document.body.classList.remove("loading");
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      measure();
+      updateParas();
+    });
   }
 
   if (document.readyState === "loading") {
