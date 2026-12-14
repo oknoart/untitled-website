@@ -135,12 +135,11 @@ The long-form block (`.para--longform`) is a single `.para`, so its two columns
 rotate and slide as one. On screens up to 700px it becomes one column of two
 stacked paragraphs, and the tilt is capped to whatever keeps the whole rotated
 block on screen (about 4.5° at 390px), because a tall two-paragraph block would
-otherwise lose its top-left and bottom-right corners. Append `?longform=off` to
-hide the long-form, image and gallery blocks and show the original placeholder
-paragraphs instead. The image block (`.para--media`) and the image pair
-(`.para--gallery`) are also `.para` wrappers, so they get the same tilt; on
-mobile they start at a gentler 8° and straighten fully by the time they reach
-the middle of the screen, so a large square never sits at a noticeable angle.
+otherwise lose its top-left and bottom-right corners. The image block
+(`.para--media`) and the image pair (`.para--gallery`) are also `.para`
+wrappers, so they get the same tilt; on mobile they start at a gentler 8° and
+straighten fully by the time they reach the middle of the screen, so a large
+square never sits at a noticeable angle.
 The gallery's angle is capped further by its height so its corners stay on
 screen.
 
@@ -163,9 +162,6 @@ hero image and its WebGL filter have been removed from the code.
 
 ## Later cleanup
 
-- Once the long-form, image and gallery blocks are signed off, remove the
-  rollback scaffolding: the `.para--swap` placeholder, the `.longform-off`
-  hide rules and the inline `?longform=off` script.
 - Retire `?js=old` and `dist/js/main.min.js` when the lightweight engine is
   trusted. That would also free `.para` to be renamed to something clearer such
   as `.block`, without breaking the legacy bundle.

@@ -289,20 +289,6 @@ body,
 }
 
 
-.para--swap {
-  display: none;
-}
-
-.longform-off .para--swap {
-  display: block;
-}
-
-.longform-off .para--longform,
-.longform-off .para--media,
-.longform-off .para--gallery {
-  display: none;
-}
-
 .para--longform {
   display: grid;
   grid-template-columns: 1fr 1fr;
