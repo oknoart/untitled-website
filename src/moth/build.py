@@ -1,5 +1,3 @@
-"""Build the one-glyph untitled-moth variable font from the five SVG stages."""
-
 import os
 import subprocess
 import sys
@@ -50,11 +48,10 @@ def point_count(ops):
     return total
 
 
-def start_point(ops):
+def start_x(ops):
     for op, args in ops:
         if op == "moveTo":
-            return args[0]
-    return (0, 0)
+            return args[0][0]
 
 
 def replay(ops, pen):
@@ -95,7 +92,7 @@ def read_stages():
         for ops in paths:
             if point_count(ops) > 30:
                 body = ops
-            elif start_point(ops)[0] < 540:
+            elif start_x(ops) < 540:
                 left = ops
             else:
                 right = ops
@@ -113,8 +110,6 @@ def add_master(stages, index, folder, designspace):
     ufo.info.unitsPerEm = 1000
     ufo.info.ascender = 1000
     ufo.info.descender = 0
-    ufo.info.capHeight = 900
-    ufo.info.xHeight = 500
 
     glyph = ufo.newGlyph(GLYPH)
     glyph.width = 1000
@@ -133,17 +128,16 @@ def add_master(stages, index, folder, designspace):
     source.styleName = "Regular"
     source.location = {"fold": AXIS_VALUES[index]}
     designspace.addSource(source)
+    return ufo
+
+
+def contour_types(ufo):
+    return [tuple(point.type for point in contour.points) for contour in ufo[GLYPH].contours]
 
 
 def check_compatibility(fonts):
-    signatures = []
-    for ufo in fonts:
-        glyph = ufo[GLYPH]
-        signature = []
-        for contour in glyph.contours:
-            signature.append(tuple(point.type for point in contour.points))
-        signatures.append(signature)
-    if any(signature != signatures[0] for signature in signatures[1:]):
+    base = contour_types(fonts[0])
+    if any(contour_types(ufo) != base for ufo in fonts[1:]):
         raise ValueError("masters have incompatible contours")
 
 
@@ -162,8 +156,7 @@ def main():
         designspace.addAxis(axis)
 
         for index in range(len(AXIS_VALUES)):
-            add_master(stages, index, folder, designspace)
-            fonts.append(ufoLib2.Font.open(os.path.join(folder, "master_%d.ufo" % AXIS_VALUES[index])))
+            fonts.append(add_master(stages, index, folder, designspace))
         check_compatibility(fonts)
 
         designspace_path = os.path.join(folder, "moth.designspace")

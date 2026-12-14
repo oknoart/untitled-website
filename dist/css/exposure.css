@@ -53,8 +53,6 @@ body,
   font-variation-settings: "fold" 0;
   color: inherit;
   user-select: none;
-  transform-origin: center;
-  will-change: transform;
 }
 
 @media (min-width: 590px) {

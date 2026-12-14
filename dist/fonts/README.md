@@ -1,6 +1,6 @@
 # Fonts
 
-`work-headline.woff2` — test headline face: a subset/derivative of **Blackout
+`work-headline.woff2` — headline face: a subset/derivative of **Blackout
 Two AM** by Tyler Finck, used for the headline. Licensed under the SIL Open
 Font License 1.1; see `Blackout-LICENSE.txt`. Source:
 <https://github.com/theleagueof/blackout>, commit

@@ -30,7 +30,7 @@ dist/js/app.js                 lightweight scroll engine (default)
 dist/js/main.min.js            legacy browserify bundle (append ?js=old)
 dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    Work Headline test subset, Apfel, moth, notes
+dist/fonts/                    Work Headline subset, Apfel, moth, notes
 src/moth/                      five SVG stages and the build script for the moth font
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
@@ -40,7 +40,7 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | File | State |
 |---|---|
 | `dist/images/favicon.ico`, `apple-touch-icon-152x152.png` | generated |
-| `dist/fonts/work-headline.woff2` | Test headline: Blackout Two AM subset, renamed “Work Headline” per the OFL reserved-name clause, static, `work` only (~2.4 KB). See `dist/fonts/README.md` and `Blackout-LICENSE.txt`. |
+| `dist/fonts/work-headline.woff2` | Headline: Blackout Two AM subset, renamed “Work Headline” per the OFL reserved-name clause, static, `work` only (~2.4 KB). See `dist/fonts/README.md` and `Blackout-LICENSE.txt`. |
 | `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
 ## Content blocks
@@ -109,7 +109,7 @@ straight. Append `?tear=off` to disable it. The halves are not
 composited separately: `will-change` is disabled on them and the weight is
 written to the shared `.headline`, so both halves repaint together.
 
-**Headline weight** — the current test face, Blackout Two AM, is static. It
+**Headline weight** — Blackout Two AM is static. It
 keeps the same weight on scroll on purpose; only the split, rotation and ink
 bleed animate. The word is centred and fitted to its single rendered width.
 The loop still joins the same headline frame, so there is no visible jump.
