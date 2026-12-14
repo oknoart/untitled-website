@@ -7,7 +7,8 @@ A starting point rebuilt from an archived single-page portfolio
 - the headline that splits in two and tears apart as you scroll
 - body copy that rotates and slides on a slant as it enters
 
-Copy, colours, fonts and imagery are placeholders meant to be replaced.
+Copy, colours and imagery are placeholders meant to be replaced; the fonts are
+open-licensed (Gluten, Apfel Grotezk) or built here (the header moth).
 
 ## Run it locally
 
@@ -29,7 +30,7 @@ dist/js/app.js                 lightweight scroll engine (default)
 dist/js/main.min.js            legacy browserify bundle (append ?js=old)
 dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    untitled-font subset, Apfel, moth, notes
+dist/fonts/                    Gluten headline subset, Apfel, moth, notes
 src/moth/                      five SVG stages and the build script for the moth font
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
@@ -39,7 +40,7 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | File | State |
 |---|---|
 | `dist/images/favicon.ico`, `apple-touch-icon-152x152.png` | generated |
-| `dist/fonts/untitled-font.woff2` | untitled-font variable, `AXIS` −100→+100, subset to the headline word `fiend` (~12 KB). Metadata stripped — see its README. |
+| `dist/fonts/gluten-headline.woff2` | Gluten (OFL 1.1), `wght`-only subset to the headline word `fiend` (~3.8 KB). See `dist/fonts/README.md` and the Gluten licence files. |
 | `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
 ## Content blocks
@@ -96,8 +97,8 @@ scrolling content, so the same halves rise from below, join at the centre,
 then continue up and tear apart; the two intros are empty 100vh spacers.
 `.headline__top` and `.headline__bottom` each contain a full copy of the word,
 clipped by `overflow: hidden` wrappers whose join edges tile the line box at
-52.15% / 51.85% (a small overlap hides the join). The wrappers extend 0.3em
-past the line box on the open sides so the heavier axis can overshoot the
+42.15% / 41.85% (a small overlap hides the join). The wrappers extend 0.3em
+past the line box on the open sides so the heavier shapes can overshoot the
 advance width without being cut. `dist/js/exposure-scroll.js` drives the single
 headline from the scroll position. The page loop clears scroll momentum and
 wraps to the exact joined frame, so the same element carries through the loop
@@ -109,12 +110,13 @@ straight. Append `?tear=off` to disable it. The halves are not
 composited separately: `will-change` is disabled on them and the weight is
 written to the shared `.headline`, so both halves repaint together.
 
-**Headline exposure** — `dist/js/exposure-scroll.js` writes the variable axis
-`AXIS` to `font-variation-settings` every frame from the headline's distance
-to the viewport centre. The weight is +20 (lighter than medium) at centre,
-eases to −100 (heaviest) as the word approaches the top or bottom edge, and
-reaches −100 a little before the edge. At the loop seam the single headline is
-at +20 on both sides, so the jump is invisible.
+**Headline exposure** — `dist/js/exposure-scroll.js` writes Gluten’s `wght`
+axis to `font-variation-settings` every frame from the headline’s distance to
+the viewport centre. The weight is 300 at centre, eases to 900 (Black) as the
+word approaches the top or bottom edge, and reaches 900 a little before the
+edge. At the loop seam the single headline is at 300 on both sides, so the jump
+is invisible. The word is centred and sized to the heaviest width, so it
+swells from about 80% to full width as it gets heavier.
 
 **Header moth** — the fixed header shows a single variable glyph, `M`, from
 `dist/fonts/untitled-moth.woff2` (~1.1 KB). Its one axis, `fold`, runs 0 → 100:

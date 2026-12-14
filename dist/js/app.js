@@ -52,7 +52,7 @@
   }
 
   function fit() {
-    headline.style.fontSize = headline.offsetWidth / 2.42 + "px";
+    headline.style.fontSize = headline.offsetWidth / 2.987 + "px";
   }
 
   function updateParas() {

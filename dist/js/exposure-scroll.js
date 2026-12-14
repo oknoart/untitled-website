@@ -6,8 +6,8 @@
   var halfBottom = headline && headline.querySelector(".headline__bottom");
   if (!initialSection || !cloneSection || !headline || !halfTop || !halfBottom) return;
 
-  var HEAVY = -100;
-  var START_WEIGHT = 20;
+  var HEAVY = 900;
+  var START_WEIGHT = 300;
   var START = 0.08;
   var END = 0.7;
   var ROTATION = 20;
@@ -16,7 +16,7 @@
   var lastY = null;
   var lastRot = null;
   var lastSpread = null;
-  var lastAxis = null;
+  var lastWeight = null;
   var lastBleed = null;
   var tearScale = document.querySelector("#tear feDisplacementMap");
   var moth = document.querySelector(".header .moth");
@@ -31,10 +31,10 @@
     return v * v * (3 - 2 * v);
   }
 
-  function setAxis(value) {
+  function setWeight(value) {
     var v = Math.round(value * 10) / 10;
-    if (v === lastAxis) return lastAxis;
-    headline.style.fontVariationSettings = '"AXIS" ' + v;
+    if (v === lastWeight) return lastWeight;
+    headline.style.fontVariationSettings = '"wght" ' + v;
     return v;
   }
 
@@ -86,7 +86,7 @@
       spread = SPREAD * w * u;
     }
 
-    lastAxis = setAxis(weight(Math.abs(y) / half));
+    lastWeight = setWeight(weight(Math.abs(y) / half));
 
     if (y !== lastY || rot !== lastRot) {
       lastY = y;
