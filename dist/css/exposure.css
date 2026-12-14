@@ -30,6 +30,11 @@
   font-display: swap;
 }
 
+:root[data-theme="light"] {
+  --fg: #10100E;
+  --bg: #FFFFE3;
+}
+
 body,
 .header,
 .footer {
@@ -53,6 +58,8 @@ body,
   font-variation-settings: "fold" 0;
   color: inherit;
   user-select: none;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 @media (min-width: 590px) {
@@ -93,6 +100,24 @@ body,
 
 .has-pointer .cursor {
   opacity: 1;
+}
+
+.theme-switching .cursor {
+  visibility: hidden;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
