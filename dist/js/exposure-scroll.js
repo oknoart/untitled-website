@@ -88,7 +88,9 @@
       root.classList.add("theme-grain");
     }
     var transition = document.startViewTransition(apply);
+    var reveal;
     var finish = function () {
+      if (reveal) reveal.cancel();
       root.classList.remove("theme-switching", "theme-grain");
       root.style.removeProperty("--theme-x");
       root.style.removeProperty("--theme-y");
@@ -96,14 +98,14 @@
     };
     transition.ready.then(function () {
       if (grainReveal) {
-        root.animate(
+        reveal = root.animate(
           { "--theme-r": ["0px", r + "px"] },
-          { duration: REVEAL_MS, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
+          { duration: REVEAL_MS, easing: "ease-out", fill: "forwards", pseudoElement: "::view-transition-new(root)" }
         );
       } else {
-        root.animate(
+        reveal = root.animate(
           { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
-          { duration: REVEAL_MS, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
+          { duration: REVEAL_MS, easing: "ease-out", fill: "forwards", pseudoElement: "::view-transition-new(root)" }
         );
       }
     });
