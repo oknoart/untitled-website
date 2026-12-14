@@ -6,8 +6,6 @@
   var halfBottom = headline && headline.querySelector(".headline__bottom");
   if (!initialSection || !cloneSection || !headline || !halfTop || !halfBottom) return;
 
-  var HEAVY = 900;
-  var START_WEIGHT = 300;
   var START = 0.08;
   var END = 0.7;
   var ROTATION = 20;
@@ -16,7 +14,6 @@
   var lastY = null;
   var lastRot = null;
   var lastSpread = null;
-  var lastWeight = null;
   var lastBleed = null;
   var tearScale = document.querySelector("#tear feDisplacementMap");
   var moth = document.querySelector(".header .moth");
@@ -25,17 +22,6 @@
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
-  }
-
-  function smooth(v) {
-    return v * v * (3 - 2 * v);
-  }
-
-  function setWeight(value) {
-    var v = Math.round(value * 10) / 10;
-    if (v === lastWeight) return lastWeight;
-    headline.style.fontVariationSettings = '"wght" ' + v;
-    return v;
   }
 
   function setMoth(s, d, vh) {
@@ -50,11 +36,6 @@
     if (v === lastMoth) return;
     lastMoth = v;
     moth.style.fontVariationSettings = '"fold" ' + v;
-  }
-
-  function weight(dist) {
-    var amount = clamp01((dist - START) / (END - START));
-    return START_WEIGHT + (HEAVY - START_WEIGHT) * smooth(amount);
   }
 
   function update(offset) {
@@ -85,8 +66,6 @@
       rot = ROTATION * u;
       spread = SPREAD * w * u;
     }
-
-    lastWeight = setWeight(weight(Math.abs(y) / half));
 
     if (y !== lastY || rot !== lastRot) {
       lastY = y;

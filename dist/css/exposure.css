@@ -1,7 +1,7 @@
 @font-face {
-  font-family: "Gluten";
-  src: url("../fonts/gluten-headline.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Work Headline";
+  src: url("../fonts/work-headline.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -74,8 +74,7 @@ body,
 }
 
 .headline {
-  font-family: "Gluten", sans-serif;
-  font-variation-settings: "wght" 300;
+  font-family: "Work Headline", sans-serif;
   text-align: center;
 }
 
@@ -92,14 +91,14 @@ body,
   top: -0.3em;
   left: -0.3em;
   width: calc(100% + 0.6em);
-  height: calc(42.15% + 0.3em);
+  height: calc(50.15% + 0.3em);
 }
 
 .headline__bottom {
-  top: 41.85%;
+  top: 49.85%;
   left: -0.3em;
   width: calc(100% + 0.6em);
-  height: calc(58.15% + 0.3em);
+  height: calc(50.15% + 0.3em);
 }
 
 .headline__top span,
@@ -118,7 +117,7 @@ body,
 
 .headline__bottom span {
   left: 0.3em;
-  transform: translateY(-0.4185em);
+  transform: translateY(-0.4985em);
 }
 
 .scrollbar-track {

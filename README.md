@@ -8,7 +8,7 @@ A starting point rebuilt from an archived single-page portfolio
 - body copy that rotates and slides on a slant as it enters
 
 Copy, colours and imagery are placeholders meant to be replaced; the fonts are
-open-licensed (Gluten, Apfel Grotezk) or built here (the header moth).
+open-licensed (Blackout Two AM, Apfel Grotezk) or built here (the header moth).
 
 ## Run it locally
 
@@ -30,7 +30,7 @@ dist/js/app.js                 lightweight scroll engine (default)
 dist/js/main.min.js            legacy browserify bundle (append ?js=old)
 dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    Gluten headline subset, Apfel, moth, notes
+dist/fonts/                    Work Headline test subset, Apfel, moth, notes
 src/moth/                      five SVG stages and the build script for the moth font
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
@@ -40,7 +40,7 @@ reference/wayback-sources.md   exact archive URLs used, for re-fetching
 | File | State |
 |---|---|
 | `dist/images/favicon.ico`, `apple-touch-icon-152x152.png` | generated |
-| `dist/fonts/gluten-headline.woff2` | Gluten (OFL 1.1), `wght`-only subset to the headline word `fiend` (~3.8 KB). See `dist/fonts/README.md` and the Gluten licence files. |
+| `dist/fonts/work-headline.woff2` | Test headline: Blackout Two AM subset, renamed “Work Headline” per the OFL reserved-name clause, static, `work` only (~2.4 KB). See `dist/fonts/README.md` and `Blackout-LICENSE.txt`. |
 | `dist/fonts/README.md` | axis details and how the headline sizing is computed |
 
 ## Content blocks
@@ -97,10 +97,9 @@ scrolling content, so the same halves rise from below, join at the centre,
 then continue up and tear apart; the two intros are empty 100vh spacers.
 `.headline__top` and `.headline__bottom` each contain a full copy of the word,
 clipped by `overflow: hidden` wrappers whose join edges tile the line box at
-42.15% / 41.85% (a small overlap hides the join). The wrappers extend 0.3em
-past the line box on the open sides so the heavier shapes can overshoot the
-advance width without being cut. `dist/js/exposure-scroll.js` drives the single
-headline from the scroll position. The page loop clears scroll momentum and
+50.15% / 49.85% (a small overlap hides the join). The wrappers extend 0.3em
+past the line box on the open sides. `dist/js/exposure-scroll.js` drives the
+single headline from the scroll position. The page loop clears scroll momentum and
 wraps to the exact joined frame, so the same element carries through the loop
 with no copy to swap. The custom scroll indicator is hidden. The glyph edges
 also get a ramped ink-bleed displacement (an SVG `feTurbulence` +
@@ -110,13 +109,10 @@ straight. Append `?tear=off` to disable it. The halves are not
 composited separately: `will-change` is disabled on them and the weight is
 written to the shared `.headline`, so both halves repaint together.
 
-**Headline exposure** — `dist/js/exposure-scroll.js` writes Gluten’s `wght`
-axis to `font-variation-settings` every frame from the headline’s distance to
-the viewport centre. The weight is 300 at centre, eases to 900 (Black) as the
-word approaches the top or bottom edge, and reaches 900 a little before the
-edge. At the loop seam the single headline is at 300 on both sides, so the jump
-is invisible. The word is centred and sized to the heaviest width, so it
-swells from about 80% to full width as it gets heavier.
+**Headline weight** — the current test face, Blackout Two AM, is static. It
+keeps the same weight on scroll on purpose; only the split, rotation and ink
+bleed animate. The word is centred and fitted to its single rendered width.
+The loop still joins the same headline frame, so there is no visible jump.
 
 **Header moth** — the fixed header shows a single variable glyph, `M`, from
 `dist/fonts/untitled-moth.woff2` (~1.1 KB). Its one axis, `fold`, runs 0 → 100:

@@ -1,60 +1,49 @@
 # Fonts
 
-`gluten-headline.woff2` — Gluten by Etcetera Type Company (Tyler Finck),
-used for the headline. Licensed under the SIL Open Font License 1.1; see
-`Gluten-LICENSE.txt`, `Gluten-AUTHORS.txt` and `Gluten-CONTRIBUTORS.txt`.
-Source: <https://github.com/Etcetera-Type-Co/Gluten>, commit
-`c8525e6a8d31dde1795485cc66f622beed3e5e80`.
+`work-headline.woff2` — test headline face: a subset/derivative of **Blackout
+Two AM** by Tyler Finck, used for the headline. Licensed under the SIL Open
+Font License 1.1; see `Blackout-LICENSE.txt`. Source:
+<https://github.com/theleagueof/blackout>, commit
+`4864cfc1749590e9f78549c6e57116fe98480c0f`, file `Blackout Two AM.ttf`.
 
-The upstream variable font is `Gluten[slnt,wght].ttf` (~350 KB) with axes
-`wght` 100 → 900 and `slnt` −13 → 13. The headline only needs `wght`, so `slnt`
-is pinned to 0 and the font is subset to the five glyphs in `fiend`, keeping
-`kern` and `liga`. That produces a **~3.8 KB WOFF2** (vs ~12 KB for the old
-font). The subset keeps the original copyright and licence name records. If
-the headline word changes, rebuild with:
+Blackout is a Reserved Font Name under the OFL, so this modified subset does
+**not** use it as its primary name. The shipped font is family “Work Headline”,
+style “Regular”, PostScript name `WorkHeadline-Regular`; the original copyright
+and the OFL notice are retained in the name table and in
+`Blackout-LICENSE.txt`. The source is `Blackout Two AM.ttf` (28.5 KB, 1000 UPM,
+no variation axes); the subset is only the four glyphs in `work`, with `kern`,
+and is **~2.4 KB WOFF2**. Rebuild with:
 
 ```sh
-curl -L -o Gluten-VF.ttf "https://raw.githubusercontent.com/Etcetera-Type-Co/Gluten/c8525e6a8d31dde1795485cc66f622beed3e5e80/fonts/variable/Gluten%5Bslnt%2Cwght%5D.ttf"
-fonttools varLib.instancer Gluten-VF.ttf slnt=0 -o Gluten-wght.ttf
-pyftsubset Gluten-wght.ttf --text="fiend" --flavor=woff2 --layout-features="kern,liga" --output-file=dist/fonts/gluten-headline.woff2
+curl -L -o Blackout-TwoAM.ttf "https://raw.githubusercontent.com/theleagueof/blackout/4864cfc1749590e9f78549c6e57116fe98480c0f/Blackout%20Two%20AM.ttf"
+pyftsubset Blackout-TwoAM.ttf --text="work" --flavor=woff2 --layout-features="kern" --output-file=dist/fonts/work-headline.woff2
 ```
 
-(`fonttools` and `brotli` are required.) Applied to `.headline` only, via
-`dist/css/exposure.css`:
+The shipped file then has its family/style/PostScript names rewritten to
+“Work Headline” / “Regular” / `WorkHeadline-Regular` with `fontTools`.
+
+Blackout Two AM is the reversed cut: a filled paper block with knockout
+letters. It is static, so the headline weight does **not** change on scroll.
+Applied to `.headline` only, via `dist/css/exposure.css`:
 
 ```css
-font-family: "Gluten", sans-serif;
-font-variation-settings: "wght" 300;
+font-family: "Work Headline", sans-serif;
 ```
 
-On load, `.headline` sits at `wght` 300. The axis is then driven by scroll in
-`dist/js/exposure-scroll.js` from the headline's distance to the viewport
-centre:
-
-- 300 at the centre;
-- 900 (Black) as the word approaches the top or bottom edge, reached a little
-  before the edge;
-- at the loop seam the same headline is joined and at 300 on both sides of the
-  jump, and scroll momentum is cleared so the loop cannot re-trigger.
-
-Gluten’s `wght` axis changes the word’s advance width: `fiend` measures about
-2.399 em at 300 and 2.987 em at 900 with the headline’s letter-spacing. The
-headline is therefore centered and sized to fit the heaviest width
-(`clientWidth / 2.987` in `dist/js/app.js`), so it starts at ~80% width at the
-centre and swells to full width at the edges. The legacy FitText compressor in
-`dist/js/main.min.js` is `0.2987`; update both whenever the word or weight range
-changes.
+`work` measures 2.779 em including the headline’s letter-spacing. The headline
+is centered and sized to that width (`clientWidth / 2.779` in
+`dist/js/app.js`); the legacy FitText compressor in `dist/js/main.min.js` is
+`0.2779`. Update both whenever the word changes.
 
 The split and rotation are driven by `dist/js/exposure-scroll.js` on a single
 headline that sits in a fixed layer outside the scrolling content: the same
 halves rise from below, join at the centre, then continue up and tear apart.
 There is no second copy to swap to at the loop. The halves are clipped by
 `overflow: hidden` wrappers in `dist/css/exposure.css`, not `clip-path`. Those
-wrappers extend 0.3em outward on the open sides so the heavier shapes can
-overshoot the advance width without being cropped, and the weight is set on
-their shared parent. The seam is at 42.15% / 41.85% of the line box, calibrated
-for Gluten’s letterforms; the bottom copy is offset by `0.4185em` rather than a
-percentage so WebKit and Blink agree on the line-box height.
+wrappers extend 0.3em outward on the open sides. The seam is at 50.15% / 49.85%
+of the line box, calibrated for Blackout’s block-shaped glyph; the bottom copy
+is offset by `0.4985em` rather than a percentage so WebKit and Blink agree on
+the line-box height.
 
 `ApfelGrotezk-Mittel.woff2` — Apfel Grotezk Mittel by Collletttivo, used for
 body copy, header and footer. Licensed under the SIL Open Font License 1.1;
