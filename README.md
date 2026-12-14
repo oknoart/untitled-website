@@ -29,7 +29,8 @@ dist/js/app.js                 lightweight scroll engine (default)
 dist/js/main.min.js            legacy browserify bundle (append ?js=old)
 dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
-dist/fonts/                    untitled-font subset, Apfel, notes
+dist/fonts/                    untitled-font subset, Apfel, moth, notes
+src/moth/                      five SVG stages and the build script for the moth font
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
 
@@ -114,6 +115,16 @@ to the viewport centre. The weight is +20 (lighter than medium) at centre,
 eases to −100 (heaviest) as the word approaches the top or bottom edge, and
 reaches −100 a little before the edge. At the loop seam the single headline is
 at +20 on both sides, so the jump is invisible.
+
+**Header moth** — the fixed header shows a single variable glyph, `M`, from
+`dist/fonts/untitled-moth.woff2` (~1.1 KB). Its one axis, `fold`, runs 0 → 100:
+0 is wings open, 100 is wings closed. `dist/js/exposure-scroll.js` drives the
+axis from the scroll position as one flap per ~1.5 viewport heights, rounded to
+an integer number of flaps per page loop so the seam stays continuous. Reduced
+motion leaves it open. The glyph is `aria-hidden`, with “untitled-website” in a
+visually hidden span so the heading keeps its name. If the font fails, the
+browser falls back to the letter `M`. The five master stages and the build
+script live in `src/moth/`.
 
 **Text on a slant** — each `.para` tweens `rotation:-15 → 0` and `x:3% → -3%`
 over a 200% scroll duration. The legacy build does it with ScrollMagic; the

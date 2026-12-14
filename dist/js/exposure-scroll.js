@@ -19,6 +19,9 @@
   var lastAxis = null;
   var lastBleed = null;
   var tearScale = document.querySelector("#tear feDisplacementMap");
+  var moth = document.querySelector(".header .moth");
+  var lastMoth = null;
+  var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -35,6 +38,20 @@
     return v;
   }
 
+  function setMoth(s, d, vh) {
+    if (!moth) return;
+    var fold = 0;
+    if (!(reduceMotion && reduceMotion.matches) && d > 0) {
+      var cycles = Math.max(1, Math.round(d / (1.5 * vh)));
+      var t = ((s % d) + d) % d;
+      fold = 50 - 50 * Math.cos(2 * Math.PI * cycles * t / d);
+    }
+    var v = Math.round(fold * 100) / 100;
+    if (v === lastMoth) return;
+    lastMoth = v;
+    moth.style.fontVariationSettings = '"fold" ' + v;
+  }
+
   function weight(dist) {
     var amount = clamp01((dist - START) / (END - START));
     return START_WEIGHT + (HEAVY - START_WEIGHT) * smooth(amount);
@@ -46,6 +63,7 @@
     var s = typeof offset === "number" ? offset : -initialSection.getBoundingClientRect().top;
     var d = cloneSection.offsetTop;
     var half = vh / 2;
+    setMoth(s, d, vh);
     var w = headline.offsetWidth;
     var y;
     var rot;
