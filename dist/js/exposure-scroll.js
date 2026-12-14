@@ -17,7 +17,9 @@
   var lastBleed = null;
   var tearScale = document.querySelector("#tear feDisplacementMap");
   var moth = document.querySelector(".header .moth");
+  var mothButton = document.querySelector(".moth-button");
   var lastMoth = null;
+  var grainReveal = !!(window.CSS && CSS.registerProperty && CSS.supports && CSS.supports("mask-composite", "intersect"));
   var reduceMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var cursor = document.querySelector(".cursor");
   var brand = document.querySelector(".header__brand");
@@ -39,7 +41,7 @@
   var lastMothAngle = null;
   var scrollFold = 0;
   var flap = null;
-  var busy = false;
+  var switching = false;
 
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -76,36 +78,56 @@
       if (done) done();
       return;
     }
+    var x = mothCenter.x;
+    var y = mothCenter.y;
+    var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 1;
     root.classList.add("theme-switching");
+    if (grainReveal) {
+      root.style.setProperty("--theme-x", x + "px");
+      root.style.setProperty("--theme-y", y + "px");
+      root.classList.add("theme-grain");
+    }
     var transition = document.startViewTransition(apply);
     var finish = function () {
-      root.classList.remove("theme-switching");
+      root.classList.remove("theme-switching", "theme-grain");
+      root.style.removeProperty("--theme-x");
+      root.style.removeProperty("--theme-y");
       if (done) done();
     };
     transition.ready.then(function () {
-      var x = mothCenter.x;
-      var y = mothCenter.y;
-      var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      root.animate(
-        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
-        { duration: REVEAL_MS, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
-      );
+      if (grainReveal) {
+        root.animate(
+          { "--theme-r": ["0px", r + "px"] },
+          { duration: REVEAL_MS, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
+        );
+      } else {
+        root.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
+          { duration: REVEAL_MS, easing: "ease-out", pseudoElement: "::view-transition-new(root)" }
+        );
+      }
     });
     transition.finished.then(finish, finish);
   }
 
   function hoverMoth() {
-    if (busy || !moth || !canHover || !canHover.matches) return;
-    busy = true;
-    if (reduceMotion && reduceMotion.matches) {
-      swapTheme(function () { busy = false; });
-      return;
-    }
+    if (flap || switching || !moth || !canHover || !canHover.matches) return;
+    if (reduceMotion && reduceMotion.matches) return;
     var from = Math.max(0, Math.min(100, scrollFold));
     flap = {
       start: performance.now(),
       phase: Math.acos(1 - 2 * from / 100)
     };
+  }
+
+  function clickMoth() {
+    if (switching) return;
+    if (flap) {
+      flap = null;
+      paintMoth(scrollFold);
+    }
+    switching = true;
+    swapTheme(function () { switching = false; });
   }
 
   function updateFlap(now) {
@@ -115,7 +137,6 @@
     if (p >= 1) {
       flap = null;
       paintMoth(scrollFold);
-      swapTheme(function () { busy = false; });
       return;
     }
     paintMoth(50 - 50 * Math.cos(4 * Math.PI * p + flap.phase));
@@ -250,6 +271,7 @@
   window.addEventListener("pointermove", pointerMove, { passive: true });
   window.addEventListener("blur", pointerReset);
   document.documentElement.addEventListener("mouseleave", pointerReset);
+  if (mothButton) mothButton.addEventListener("click", clickMoth);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureMoth);
   window.__headlineUpdate = update;
   window.requestAnimationFrame(frame);
