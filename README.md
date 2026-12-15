@@ -31,7 +31,7 @@ dist/js/main.min.js            legacy browserify bundle (append ?js=old)
 dist/js/smooth-scrollbar.js    standalone scroll library for app.js
 dist/images/                   placeholder assets (see below)
 dist/fonts/                    Work Headline subset, Apfel, moth, notes
-src/moth/                      five SVG stages and the build script for the moth font
+src/critters/                 moth and ant SVG stages and their font build script
 reference/wayback-sources.md   exact archive URLs used, for re-fetching
 ```
 
@@ -114,15 +114,15 @@ keeps the same weight on scroll on purpose; only the split, rotation and ink
 bleed animate. The word is centred and fitted to its single rendered width.
 The loop still joins the same headline frame, so there is no visible jump.
 
-**Header moth** — the fixed header shows a single variable glyph, `M`, from
-`dist/fonts/untitled-moth.woff2` (~1.1 KB). Its one axis, `fold`, runs 0 → 100:
-0 is wings open, 100 is wings closed. `dist/js/exposure-scroll.js` drives the
-axis from the scroll position as one flap per ~1.5 viewport heights, rounded to
-an integer number of flaps per page loop so the seam stays continuous. Reduced
-motion leaves it open. The glyph is `aria-hidden`, with “untitled-website” in a
-visually hidden span so the heading keeps its name. If the font fails, the
-browser falls back to the letter `M`. The five master stages and the build
-script live in `src/moth/`.
+**Header critters** — the fixed header shows a variable glyph from
+`dist/fonts/untitled-critters.woff2` (~2.4 KB): `M` is the moth in dark mode,
+`A` is the ant in light mode. Its one axis, `fold`, runs 0 → 100 through the
+five stages of either drawing. `dist/js/exposure-scroll.js` drives the axis
+from scroll as one flap/walk cycle per ~1.5 viewport heights, rounded to an
+integer number of cycles per page loop. Hover runs two quick cycles; clicking
+swaps the colourway and glyph. Reduced motion leaves it static. The glyph is
+`aria-hidden`, with “untitled-website” in a visually hidden span so the heading
+keeps its name. The master stages and build script live in `src/critters/`.
 
 **Text on a slant** — each `.para` tweens `rotation:-15 → 0` and `x:3% → -3%`
 over a 200% scroll duration. The legacy build does it with ScrollMagic; the

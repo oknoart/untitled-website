@@ -7,8 +7,8 @@
 }
 
 @font-face {
-  font-family: "untitled-moth";
-  src: url("../fonts/untitled-moth.woff2") format("woff2");
+  font-family: "untitled-critters";
+  src: url("../fonts/untitled-critters.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,19 +72,33 @@ body,
   outline-offset: 4px;
 }
 
-.moth {
+.moth,
+.ant {
   display: block;
-  font-family: "untitled-moth", "Apfel Grotezk", sans-serif;
+  font-family: "untitled-critters", "Apfel Grotezk", sans-serif;
   font-size: 30px;
   line-height: 1;
   font-weight: 400;
-  font-variation-settings: "fold" 0;
+  font-variation-settings: "fold" var(--fold, 0);
   color: inherit;
   user-select: none;
 }
 
+.ant {
+  display: none;
+}
+
+:root[data-theme="light"] .moth {
+  display: none;
+}
+
+:root[data-theme="light"] .ant {
+  display: block;
+}
+
 @media (min-width: 590px) {
-  .moth {
+  .moth,
+  .ant {
     font-size: 34px;
   }
 }

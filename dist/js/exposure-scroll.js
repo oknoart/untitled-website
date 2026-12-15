@@ -16,7 +16,6 @@
   var lastSpread = null;
   var lastBleed = null;
   var tearScale = document.querySelector("#tear feDisplacementMap");
-  var moth = document.querySelector(".header .moth");
   var mothButton = document.querySelector(".moth-button");
   var lastMoth = null;
   var grainReveal = !!(window.CSS && CSS.registerProperty && CSS.supports && CSS.supports("mask-composite", "intersect"));
@@ -48,14 +47,15 @@
   }
 
   function paintMoth(value) {
+    if (!mothButton) return;
     var v = Math.round(value * 100) / 100;
     if (v === lastMoth) return;
     lastMoth = v;
-    moth.style.fontVariationSettings = '"fold" ' + v;
+    mothButton.style.setProperty("--fold", v);
   }
 
   function setMoth(s, d, vh) {
-    if (!moth) return;
+    if (!mothButton) return;
     var fold = 0;
     if (!(reduceMotion && reduceMotion.matches) && d > 0) {
       var cycles = Math.max(1, Math.round(d / (1.5 * vh)));
@@ -113,7 +113,7 @@
   }
 
   function hoverMoth() {
-    if (flap || switching || !moth || !canHover || !canHover.matches) return;
+    if (flap || switching || !mothButton || !canHover || !canHover.matches) return;
     if (reduceMotion && reduceMotion.matches) return;
     var from = Math.max(0, Math.min(100, scrollFold));
     flap = {
@@ -181,9 +181,9 @@
   function updateCursor() {
     if (!cursor || !canHover || !canHover.matches) return;
     if (reduceMotion && reduceMotion.matches) {
-      if (moth && mothAngle !== 0) {
+      if (mothButton && mothAngle !== 0) {
         mothAngle = 0;
-        moth.style.transform = "";
+        mothButton.style.transform = "";
       }
       return;
     }
@@ -198,7 +198,7 @@
         cursor.style.transform = "translate3d(" + x + "px, " + y + "px, 0)";
       }
     }
-    if (!moth) return;
+    if (!mothButton) return;
     var target = 0;
     if (pointerActive) {
       target = Math.atan2(follower.x - mothCenter.x, Math.abs(follower.y - mothCenter.y) + 80) * 180 / Math.PI;
@@ -208,7 +208,7 @@
     var angle = Math.round(mothAngle * 100) / 100;
     if (angle !== lastMothAngle) {
       lastMothAngle = angle;
-      moth.style.transform = "rotate(" + angle + "deg)";
+      mothButton.style.transform = "rotate(" + angle + "deg)";
     }
   }
 

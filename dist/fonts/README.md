@@ -52,20 +52,18 @@ see `ApfelGrotezk-LICENSE.txt` and `ApfelGrotezk-AUTHORS.txt`.
 `ApfelGrotezk-Regular.woff2` — the lighter Apfel Grotezk cut, used for the
 long-form two-column block. Same license.
 
-`untitled-moth.woff2` — a one-glyph variable icon font built from the five
-hand-drawn SVG stages in `src/moth/`. The glyph is mapped to `M` so the header
-falls back to a letter if the font fails. Single axis: `fold`, 0 → 100, default
-0 (wings open; 100 is closed), with masters at 0, 25, 50, 75 and 100. The
-shipped WOFF2 is ~1.1 KB. Rebuild it with:
+`untitled-critters.woff2` — a two-glyph variable icon font built from the moth
+and ant SVG stages in `src/critters/`. `M` is the moth (dark mode) and `A` is
+the ant (light mode), each with five masters at 0, 25, 50, 75 and 100 on the
+single `fold` axis. The shipped WOFF2 is ~2.4 KB. Rebuild it with:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install fonttools ufoLib2 fontmake brotli
-.venv/bin/python src/moth/build.py
+.venv/bin/python src/critters/build.py
 ```
 
-The build normalises Illustrator’s varying path serialisations (drops the
-duplicate closing point, converts the one quadratic segment to cubic, reuses
-the static body path for every master, reverses the body winding and writes
-one axis-aligned designspace). Applied to `.moth` in `dist/css/exposure.css`
-and driven by scroll in `dist/js/exposure-scroll.js`.
+The build normalises Illustrator’s varying path serialisations, reuses static
+body parts, rotates the ant front legs from a common master and converts the
+SVG circle to a cubic contour. Applied to `.moth` and `.ant` in
+`dist/css/exposure.css` and driven by scroll in `dist/js/exposure-scroll.js`.
