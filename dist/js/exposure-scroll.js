@@ -28,6 +28,8 @@
   var MOTH_TILT = 32;
   var FLAP_MS = 600;
   var REVEAL_MS = 450;
+  var GRAIN_BAND = 0.08;
+  var REVEAL_OVERSCAN = 1.04;
   var pointerTarget = { x: 0, y: 0 };
   var follower = { x: 0, y: 0 };
   var pointerActive = false;
@@ -80,7 +82,7 @@
     }
     var x = mothCenter.x;
     var y = mothCenter.y;
-    var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 1;
+    var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) / (1 - GRAIN_BAND) * REVEAL_OVERSCAN;
     root.classList.add("theme-switching");
     if (grainReveal) {
       root.style.setProperty("--theme-x", x + "px");
